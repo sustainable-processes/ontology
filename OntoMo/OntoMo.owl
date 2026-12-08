@@ -28,6 +28,12 @@
     
 
 
+    <!-- http://www.w3.org/2004/02/skos/core#scopeNote -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote"/>
+    
+
+
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
@@ -101,6 +107,9 @@
 
     <owl:ObjectProperty rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#hasDimension">
         <rdfs:range rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">Relates a model variable to a dimension over which it is indexed, meaning that the variable takes one separate value for each entry of that dimension.</rdfs:comment>
+        <rdfs:label xml:lang="en">has dimension</rdfs:label>
+        <skos:scopeNote xml:lang="en">A variable may have several dimensions; it then takes one value for each combination of their entries. A variable without this property takes a single value. A variable should carry a dimension only if its value differs between the entries of that dimension; a property whose value is the same for every entry should not carry it.</skos:scopeNote>
     </owl:ObjectProperty>
     
 
@@ -420,7 +429,11 @@
 
     <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension -->
 
-    <owl:Class rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+    <owl:Class rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension">
+        <rdfs:comment xml:lang="en">An index set: a finite set of distinct entries, listed in the description of the system being modelled, over which a model variable takes one separate value per entry.</rdfs:comment>
+        <rdfs:label xml:lang="en">Dimension</rdfs:label>
+        <skos:scopeNote xml:lang="en">A dimension counts entries; it does not measure a quantity. Its entries can be listed from the description of the modelled system. A variable carries a dimension only if it takes a different value for each entry, and the laws that compute or use the variable are applied once per entry. A variable can carry several dimensions and then takes one value for each combination of their entries. A variable with no dimension takes a single value. A dimension is not a physical dimension in the sense of units of measurement. Continuous coordinates (time, spatial position) are independent variables, not dimensions. A set of entries needs its own dimension only if the system can contain more than one entry of that kind and the set is not the same list as an existing dimension. Two sets that one variable must index at the same time must be separate dimensions.</skos:scopeNote>
+    </owl:Class>
     
 
 
@@ -754,7 +767,6 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Activation_Energy">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#ReactionParameter"/>
         <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Reaction_Dimension"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Stream_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#J_per_mol"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>E</mi><mtext>a</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -766,7 +778,7 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Agitation">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyDescriptor"/>
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#OperationParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#rpm"/>
         <hasLowerBound rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</hasLowerBound>
         <hasSymbol rdf:parseType="Literal"><math><mrow><mi>N</mi></mrow></math></hasSymbol>
@@ -1201,7 +1213,7 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Delivered_Power">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#RateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Delivered_Power_Law_with_Power_Transfer_by_Power_Number"/>
         <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Delivered_Power_Law_with_Power_Transfer_by_Supplied_Power"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#W"/>
@@ -1332,13 +1344,13 @@
     
 
 
-    <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power -->
+    <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension -->
 
-    <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power">
-        <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
-        <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#J"/>
-        <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>E</mi><mtext>p</mtext></msub></mrow></math></hasSymbol>
+    <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension">
+        <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">The dimension whose entries are the energy inputs of the modelled system, each either a medium that exchanges heat with the liquid in a vessel through a surface, or a device that delivers work directly to that liquid.</rdfs:comment>
+        <rdfs:label xml:lang="en">Energy input</rdfs:label>
+        <skos:scopeNote xml:lang="en">Each entry acts on the vessel it is attached to. The law that describes an entry depends on its kind (heat exchange through a surface, or delivered work), so a quantity that applies to only one kind has values only for the entries of that kind. Quantities given per entry include the energy rate it supplies and the energy it has used over time.</skos:scopeNote>
     </owl:NamedIndividual>
     
 
@@ -1347,7 +1359,7 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power_Derivative_Law_with_Power_Transfer">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyTransportLaw"/>
-        <hasIntegralModelVariable rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power"/>
+        <hasIntegralModelVariable rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Utility"/>
         <hasModelVariable rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Delivered_Power"/>
         <hasModelVariable rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Transfer_Efficiency"/>
         <isAssociatedWith rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Transfer"/>
@@ -1356,23 +1368,11 @@
     
 
 
-    <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power_Derivative_over_Time -->
-
-    <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power_Derivative_over_Time">
-        <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#RateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
-        <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power_Derivative_Law_with_Power_Transfer"/>
-        <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#W"/>
-        <hasSymbol rdf:parseType="Literal"><math><mrow><mfrac><mrow><mo>d</mo><msub><mi>E</mi><mtext>p</mtext></msub></mrow><mrow><mo>d</mo><mi>t</mi></mrow></mfrac></mrow></math></hasSymbol>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Utility -->
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Utility">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#J"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>E</mi><mtext>u</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -1395,10 +1395,11 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Utility_Derivative_over_Time">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#RateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Utility_Derivative_Law_with_Utility-Liquid_Heat_Transfer"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#W"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><mfrac><mrow><mo>d</mo><msub><mi>E</mi><mtext>u</mtext></msub></mrow><mrow><mo>d</mo><mi>t</mi></mrow></mfrac></mrow></math></hasSymbol>
+        <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Energy_Used_Power_Derivative_Law_with_Power_Transfer"/>
     </owl:NamedIndividual>
     
 
@@ -1647,6 +1648,9 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Gas_Dimension">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">The dimension whose entries are the gas feeds of the modelled system, each a gas stream of given composition and flow supplied to the liquid.</rdfs:comment>
+        <rdfs:label xml:lang="en">Gas feed</rdfs:label>
+        <skos:scopeNote xml:lang="en">An entry is the gas supplied, not the device that delivers it and not a gaseous species. The species a feed carries are indexed by Species_Dimension, so the composition of a feed carries both Gas_Dimension and Species_Dimension. Quantities of the feed itself, such as its flow, density and composition, carry Gas_Dimension. Quantities defined between a gas feed and a liquid, such as gas–liquid mass transfer and dissolution equilibrium, carry Gas_Dimension, Species_Dimension and Stream_Dimension.</skos:scopeNote>
     </owl:NamedIndividual>
     
 
@@ -1810,7 +1814,7 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Heat_Transfer_Area">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StructureDescriptor"/>
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StructureParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#m.m"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>A</mi><mtext>u</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -1853,7 +1857,7 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Impeller_Diameter">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StructureDescriptor"/>
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StructureParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#m"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>d</mi><mtext>i</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -2438,14 +2442,6 @@
     
 
 
-    <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension -->
-
-    <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension">
-        <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Input_Context -->
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Input_Context">
@@ -2479,7 +2475,7 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Number">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StructureDescriptor"/>
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StructureParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>N</mi><mtext>p</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
     
@@ -2497,7 +2493,7 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Transfer_Efficiency">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyTransportParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasDefaultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.0</hasDefaultValue>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>η</mi><mtext>p</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -2553,7 +2549,6 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Pre-exponential_Factor">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#ReactionParameter"/>
         <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Reaction_Dimension"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Stream_Dimension"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><mi>A</mi></mrow></math></hasSymbol>
     </owl:NamedIndividual>
     
@@ -2615,6 +2610,9 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Reaction_Dimension">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">The dimension whose entries are the reactions of the modelled reaction network, each a chemical transformation with its own rate.</rdfs:comment>
+        <rdfs:label xml:lang="en">Reaction</rdfs:label>
+        <skos:scopeNote xml:lang="en">When a reaction is described by elementary steps, each step is a separate entry; otherwise the overall stoichiometric reaction is one entry. Quantities that belong to a reaction, such as its rate, rate constant, kinetic parameters and reaction enthalpy, carry it. Quantities that relate a reaction to a substance, such as stoichiometric coefficients and reaction orders, carry both Reaction_Dimension and Species_Dimension.</skos:scopeNote>
     </owl:NamedIndividual>
     
 
@@ -2624,7 +2622,6 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Reaction_Enthalpy">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#ReactionParameter"/>
         <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Reaction_Dimension"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Stream_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#J_per_mol"/>
         <hasDefaultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</hasDefaultValue>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>ΔH</mi><mtext>r</mtext></msub></mrow></math></hasSymbol>
@@ -3006,7 +3003,7 @@
         <hasModelVariable rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Solid_Dissolution_Saturated_Concentration"/>
         <hasModelVariable rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Time"/>
         <isAssociatedWith rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Side_Tank_Sonicated_Solid-Liquid_Mass_Transfer"/>
-        <hasFormula rdf:parseType="Literal"><math><mrow><mrow><mo>(</mo><mrow><mo>(</mo><mrow><msub><mi>k</mi><mtext>st,S</mtext></msub><mspace nspace="0"></mspace><mi>a</mi></mrow><mo>−</mo><mrow><msub><mi>k</mi><mtext>S</mtext></msub><mspace nspace="0"></mspace><mi>a</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mi>t</mi><mo>></mo><msub><mi>t</mi><mtext>st,on</mtext></msub><mo>)</mo></mrow><mo>+</mo><mrow><msub><mi>k</mi><mtext>S</mtext></msub><mspace nspace="0"></mspace><mi>a</mi></mrow><mo>)</mo></mrow><mfrac><mrow><msub><mi>m</mi><mtext>s</mtext></msub><mi>ρ</mi></mrow><mrow><mrow><mo>∑</mo><mi>m</mi></mrow><msub><mi>ρ</mi><mtext>s</mtext></msub></mrow></mfrac><mrow><mo>(</mo><msup><msub><mi>c</mi><mtext>s</mtext></msub><mtext>*</mtext></msup><mo>−</mo><mi>c</mi><mo>)</mo></mrow></mrow></math></hasFormula>
+        <hasFormula rdf:parseType="Literal"><math><mrow><mrow><mo>(</mo><mrow><mo>(</mo><mrow><msub><mi>k</mi><mtext>st,S</mtext></msub><mspace nspace="0"></mspace><mi>a</mi></mrow><mo>−</mo><mrow><msub><mi>k</mi><mtext>S</mtext></msub><mspace nspace="0"></mspace><mi>a</mi></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mi>t</mi><mo>&gt;</mo><msub><mi>t</mi><mtext>st,on</mtext></msub><mo>)</mo></mrow><mo>+</mo><mrow><msub><mi>k</mi><mtext>S</mtext></msub><mspace nspace="0"></mspace><mi>a</mi></mrow><mo>)</mo></mrow><mfrac><mrow><msub><mi>m</mi><mtext>s</mtext></msub><mi>ρ</mi></mrow><mrow><mrow><mo>∑</mo><mi>m</mi></mrow><msub><mi>ρ</mi><mtext>s</mtext></msub></mrow></mfrac><mrow><mo>(</mo><msup><msub><mi>c</mi><mtext>s</mtext></msub><mtext>*</mtext></msup><mo>−</mo><mi>c</mi><mo>)</mo></mrow></mrow></math></hasFormula>
     </owl:NamedIndividual>
     
 
@@ -3034,6 +3031,9 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Solid_Dimension">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">The dimension whose entries are the solid materials loaded into the modelled system, each a solid of given composition whose dissolution or conversion the model tracks separately.</rdfs:comment>
+        <rdfs:label xml:lang="en">Solid charge</rdfs:label>
+        <skos:scopeNote xml:lang="en">An entry is a solid material, not a solid species; the species it contains are indexed by Species_Dimension. Different entries can contain the same species in a different solid form, so quantities that depend on the solid form, such as saturated concentration and dissolution enthalpy, carry Solid_Dimension together with Species_Dimension and Stream_Dimension.</skos:scopeNote>
     </owl:NamedIndividual>
     
 
@@ -3119,6 +3119,9 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Species_Dimension">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">The dimension whose entries are the chemical species and pseudo-components of the modelled system, each a substance whose amount or properties the model tracks separately.</rdfs:comment>
+        <rdfs:label xml:lang="en">Species</rdfs:label>
+        <skos:scopeNote xml:lang="en">Covers substances in every phase, and lumped pseudo-components that represent a mixture as one substance. It identifies what a substance is, not where it is. The gas feed, solid charge or liquid that contains a substance is indexed by Gas_Dimension, Solid_Dimension or Stream_Dimension. Quantities that differ between substances, such as amounts, concentrations, molecular weights and transfer rates, carry it.</skos:scopeNote>
     </owl:NamedIndividual>
     
 
@@ -3192,6 +3195,9 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Stream_Dimension">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
+        <rdfs:comment xml:lang="en">The dimension whose entries are the distinct liquids of the modelled system, each a body of liquid with its own composition that the model tracks separately, whether it is initially present in the vessel or fed into it.</rdfs:comment>
+        <rdfs:label xml:lang="en">Liquid</rdfs:label>
+        <skos:scopeNote xml:lang="en">An entry can be liquid initially present in the vessel or a liquid stream entering it. Each entry has its own composition, and its mixture properties are given per entry. When liquids mix in one vessel, the mixing is described by laws, not by merging entries. Gas feeds and solid charges are not liquids; they are indexed by Gas_Dimension and Solid_Dimension. Quantities that differ between liquids, such as compositions, masses, mixture properties and rates evaluated in a given liquid, carry it.</skos:scopeNote>
     </owl:NamedIndividual>
     
 
@@ -3209,7 +3215,7 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Supplied_Power">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyDescriptor"/>
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#OperationParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Power_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#W"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>W</mi><mtext>p</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -3303,7 +3309,7 @@
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Temperature_Utility">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyDescriptor"/>
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#OperationParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#oC"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>T</mi><mtext>u</mtext></msub></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -3339,14 +3345,6 @@
     
 
 
-    <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Time_Dimension -->
-
-    <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Time_Dimension">
-        <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Turbulent_Flow -->
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Turbulent_Flow">
@@ -3368,7 +3366,7 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility-Liquid_Heat_Transfer_Coefficient">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyTransportParameter"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#W_per_m.m.K"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><mi>U</mi></mrow></math></hasSymbol>
     </owl:NamedIndividual>
@@ -3379,7 +3377,7 @@
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility-Liquid_Heat_Transfer_Rate">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#RateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility-Liquid_Heat_Transfer_Rate_Law_with_Utility-Liquid_Heat_Transfer"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#W"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msub><mi>Q</mi><mtext>u</mtext></msub></mrow></math></hasSymbol>
@@ -3425,19 +3423,11 @@
     
 
 
-    <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension -->
-
-    <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension">
-        <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Dimension"/>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Equilibrium_Temperature -->
 
     <owl:NamedIndividual rdf:about="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Equilibrium_Temperature">
         <rdf:type rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#StateVariable"/>
-        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Dimension"/>
+        <hasDimension rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#EnergyInput_Dimension"/>
         <hasLaw rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#Utility_Equilibrium_Temperature_Law_with_Utility_Thermal_Equilibrium"/>
         <hasUnit rdf:resource="https://raw.githubusercontent.com/sustainable-processes/ontology/refs/heads/main/OntoMo/OntoMo.owl#K"/>
         <hasSymbol rdf:parseType="Literal"><math><mrow><msup><msub><mi>T</mi><mtext>u</mtext></msub><mtext>*</mtext></msup></mrow></math></hasSymbol>
@@ -3858,5 +3848,5 @@
 
 
 
-<!-- Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi -->
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
 
